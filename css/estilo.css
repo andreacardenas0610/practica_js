@@ -1,0 +1,37 @@
+body{
+    background: linear-gradient(135deg,#fbcfe8,#e9d5ff,#fdf2f8);
+    font-family:'Segoe UI',sans-serif;
+}
+.card{
+    background:rgba(255,255,255,.9);
+    border-radius:30px;
+    box-shadow:0 10px 25px rgba(236,72,153,.2);
+}
+h3,h5{color:#be185d;font-weight:bold}
+.btn-primary{
+    background:linear-gradient(135deg,#ec4899,#a855f7);
+    border:none;border-radius:14px
+}
+.btn-warning{background:#f472b6;color:white;border:none}
+.btn-danger{background:#fb7185;border:none}
+.resultado{
+    font-weight:bold;
+    margin-top:10px;
+    color:#7a0c3e;
+}
+footer{
+    font-weight: 600;
+    color:#be185d;
+    border-radius: 20px 20px 0 0;
+}
+.actividad6-container{
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+}
+
+.actividad6-card{
+    max-width:500px;
+    width:100%;
+    text-align:center;
+}

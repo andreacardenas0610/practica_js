@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD ACTIVIDADES </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+    <div class="container-fluid p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3>CRUD Datos</h3>
+                <small>
+                    Sistema desarrollado con Bootstrap 5 y JavaScript usando localStorage para guardar datos en el navegador.
+                </small>
+            </div>
+            <div>
+                <button class="btn btn-warning me-2" onclick="exportarJSON()">💖 Exportar JSON</button>
+                <button class="btn btn-danger" onclick="borrarTodo()">💔 Borrar todo</button>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- FORM CRUD -->
+            <div class="col-md-4">
+                <div class="card p-4">
+                    <h5>Registro</h5>
+                    <p style="font-size:14px;">
+                        Permite crear, editar y actualizar registros. 
+                        La información se valida para evitar correos o documentos duplicados y se guarda en localStorage.
+                    </p>
+                    <form id="formulario">
+                        <input type="hidden" id="id">
+                        <label>Nombre</label>
+                        <input id="nombre" class="form-control mb-2" required>
+                        <label>Documento</label>
+                        <input id="documento" type="number" class="form-control mb-2" required>
+                        <label>Correo</label>
+                        <input id="correo" type="email" class="form-control mb-3" required>
+                        <button class="btn btn-primary w-100">Guardar</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TABLA -->
+            <div class="col-md-8">
+                <div class="card p-4 mb-4">
+                    <p style="font-size:14px;">
+                        Muestra los datos almacenados y permite editarlos o eliminarlos individualmente.
+                    </p>
+                    <table class="table text-center">
+                        <thead>
+                            <tr>
+                                <th>Correo</th>
+                                <th>Nombre</th>
+                                <th>Documento</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL ACTIVIDADES -->
+        <div class="row">
+
+            <!-- BUSQUEDA PAISES -->
+            <div class="col-md-4">
+                <div class="card p-4">
+                    <h5>🔍 Buscar país</h5>
+                    <p style="font-size:14px;">
+                        Implementa una función usando callbacks para simular la búsqueda de un país
+                        y mostrar el resultado dinámicamente.
+                    </p>
+                    <input id="paisInput" class="form-control mb-2" placeholder="Ej: España">
+                    <button class="btn btn-warning w-100" onclick="buscarPais()">Buscar</button>
+                    <div id="resultadoPais" class="resultado"></div>
+                </div>
+            </div>
+
+            <!-- PROMISE -->
+            <div class="col-md-4">
+                <div class="card p-4">
+                    <h5>✨ Validar vocal</h5>
+                    <p style="font-size:14px;">
+                        Utiliza Promises para verificar si una palabra contiene vocales,
+                        demostrando el manejo de operaciones asincrónicas.
+                    </p>
+                    <input id="vocalInput" class="form-control mb-2" placeholder="Ej: Hola">
+                    <button class="btn btn-warning w-100" onclick="probarVocal()">Validar</button>
+                    <div id="resultadoVocal" class="resultado"></div>
+                </div>
+            </div>
+
+            <!-- ASYNC AWAIT -->
+            <div class="col-md-4">
+                <div class="card p-4">
+                    <h5>⏱️ Duplicar número</h5>
+                    <p style="font-size:14px;">
+                        Ejemplo práctico de async/await que simula una operación asincrónica
+                        para duplicar un número ingresado.
+                    </p>
+                    <input id="numeroInput" type="number" class="form-control mb-2" placeholder="Ej: 5">
+                    <button class="btn btn-warning w-100" onclick="probarAsync()">Duplicar</button>
+                    <div id="resultadoAsync" class="resultado"></div>
+                </div>
+            </div>
+
+            <!-- DESTRUCTURING -->
+            <div class="actividad6-container">
+                <div class="card p-4 actividad6-card">
+                    <h5>Destructuring Objects</h5>
+                    <p style="font-size:14px;">
+                        Demuestra cómo extraer propiedades de un objeto utilizando destructuring
+                        para acceder a los datos de forma más limpia y eficiente.
+                    </p>
+                    <button class="btn btn-warning w-100" onclick="probarDestructuring()">
+                        Mostrar datos
+                    </button>
+                    <div id="resultadoDestructuring" class="resultado"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="text-center mt-4 p-3">
+        Andrea Cárdenas - Copyright © 2026
+    </footer>
+
+    <!-- SCRIPTS SEPARADOS -->
+    <script src="crud.js"></script>
+    <script src="src/feature/promise/promise.js"></script>
+    <script src="src/feature/callback/busqueda.js"></script>
+    <script src="src/feature/asyncawait/async.js"></script>
+    <script src="src/feature/destructuring/destructuring.js"></script>
+
+</body>
+
+</html>

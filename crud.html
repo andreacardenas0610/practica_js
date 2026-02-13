@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CRUD</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light p-4">
+
+<div class="container">
+<h3>CRUD con localStorage</h3>
+
+<form id="formulario" class="mb-3">
+<input type="hidden" id="id">
+
+<input id="nombre" class="form-control mb-2" placeholder="Nombre" required>
+<input id="documento" type="number" class="form-control mb-2" placeholder="Documento" required>
+<input id="correo" type="email" class="form-control mb-2" placeholder="Correo" required>
+
+<button class="btn btn-primary w-100">Guardar</button>
+</form>
+
+<table class="table table-dark text-center">
+<thead>
+<tr>
+<th>Correo</th>
+<th>Nombre</th>
+<th>Documento</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody id="tabla"></tbody>
+</table>
+
+<button class="btn btn-warning" onclick="exportarJSON()">Exportar JSON</button>
+<button class="btn btn-danger" onclick="borrarTodo()">Borrar Todo</button>
+
+</div>
+
+<script>
+let datos = JSON.parse(localStorage.getItem("datos")) || [];
+const tabla = document.getElementById("tabla");
+const formulario = document.getElementById("formulario");
+
+formulario.addEventListener("submit", e=>{
+e.preventDefault();
+
+const id = document.getElementById("id").value;
+const nombre = nombre.value.trim();
+const documento = documento.value.trim();
+const correo = correo.value.trim();
+
+if(id===""){
+datos.push({id:Date.now(),nombre,documento,correo});
+}else{
+datos = datos.map(d=>d.id==id?{id:d.id,nombre,documento,correo}:d);
+}
+
+localStorage.setItem("datos",JSON.stringify(datos));
+formulario.reset();
+document.getElementById("id").value="";
+mostrarDatos();
+});
+
+function mostrarDatos(){
+tabla.innerHTML="";
+datos.forEach(d=>{
+tabla.innerHTML+=`
+<tr>
+<td>${d.correo}</td>
+<td>${d.nombre}</td>
+<td>${d.documento}</td>
+<td>
+<button class="btn btn-sm btn-warning" onclick="editar(${d.id})">✏️</button>
+<button class="btn btn-sm btn-danger" onclick="eliminar(${d.id})">🗑️</button>
+</td>
+</tr>`;
+});
+}
+
+function editar(id){
+const d=datos.find(x=>x.id===id);
+document.getElementById("id").value=d.id;
+nombre.value=d.nombre;
+documento.value=d.documento;
+correo.value=d.correo;
+}
+
+function eliminar(id){
+datos=datos.filter(d=>d.id!==id);
+localStorage.setItem("datos",JSON.stringify(datos));
+mostrarDatos();
+}
+
+function exportarJSON(){
+const blob = new Blob([JSON.stringify(datos,null,2)], {type:"application/json"});
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = "datos.json";
+a.click();
+}
+
+function borrarTodo(){
+localStorage.removeItem("datos");
+datos=[];
+mostrarDatos();
+}
+
+mostrarDatos();
+</script>
+
+</body>
+</html>
